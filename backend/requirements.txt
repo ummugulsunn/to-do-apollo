@@ -1,0 +1,26 @@
+# Advanced Todo Management System - Backend Dependencies
+# Core Framework
+Flask==2.3.3
+Werkzeug==2.3.7
+
+# Database
+Flask-SQLAlchemy==3.0.5
+
+# Authentication & Security
+Flask-JWT-Extended==4.5.3
+Flask-CORS==4.0.0
+bleach==6.1.0
+
+# Configuration
+python-dotenv==1.0.0
+
+# Testing (Development)
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Production Server
+gunicorn==21.2.0
+
+# Database Drivers (Optional)
+# psycopg2-binary==2.9.7  # For PostgreSQL
+# pymongo==4.5.0          # For MongoDB

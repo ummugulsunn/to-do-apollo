@@ -1,0 +1,349 @@
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  background-color: #ffffff;
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+}
+
+.task-item:hover {
+  border-color: #007bff;
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.1);
+}
+
+.task-item.completed {
+  background-color: #f8f9fa;
+  border-color: #28a745;
+}
+
+.task-content {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  gap: 12px;
+}
+
+.task-checkbox {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #6c757d;
+  border-radius: 4px;
+  background-color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.task-checkbox:hover {
+  border-color: #007bff;
+  background-color: #f8f9fa;
+}
+
+.task-checkbox.checked {
+  background-color: #28a745;
+  border-color: #28a745;
+  color: white;
+}
+
+.task-checkbox:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.task-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-description {
+  display: block;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #333;
+  word-wrap: break-word;
+  margin-bottom: 4px;
+}
+
+.task-description.completed-text {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+
+.task-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.task-date {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.task-item:hover .task-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 4px;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background-color: #e9ecef;
+  transform: scale(1.05);
+}
+
+.edit-btn:hover {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.delete-btn:hover {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Edit Mode Styles */
+.edit-mode {
+  width: 100%;
+}
+
+.edit-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid #007bff;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 60px;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: #0056b3;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.save-btn,
+.cancel-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-width: 36px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.save-btn {
+  background: #28a745;
+  color: white;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: #218838;
+  transform: translateY(-1px);
+}
+
+.save-btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: #5a6268;
+  transform: translateY(-1px);
+}
+
+.edit-hint {
+  font-size: 11px;
+  color: #6c757d;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* Priority and Due Date Styling */
+.task-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.task-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.priority-badge,
+.due-date-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Priority Badge Colors */
+.priority-badge.high {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+.priority-badge.medium {
+  background: #fff8e1;
+  color: #f57c00;
+  border: 1px solid #ffcc02;
+}
+
+.priority-badge.low {
+  background: #e8f5e8;
+  color: #2e7d32;
+  border: 1px solid #81c784;
+}
+
+/* Due Date Badge Colors */
+.due-date-badge.overdue {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef5350;
+  animation: pulse 2s infinite;
+}
+
+.due-date-badge.today {
+  background: #fff3e0;
+  color: #f57c00;
+  border: 1px solid #ffb74d;
+  animation: pulse 2s infinite;
+}
+
+.due-date-badge.tomorrow {
+  background: #fff8e1;
+  color: #f9a825;
+  border: 1px solid #ffcc02;
+}
+
+.due-date-badge.upcoming {
+  background: #f3e5f5;
+  color: #7b1fa2;
+  border: 1px solid #ba68c8;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Priority-based Task Item Borders */
+.task-item.priority-high {
+  border-left: 4px solid #f44336;
+}
+
+.task-item.priority-medium {
+  border-left: 4px solid #ff9800;
+}
+
+.task-item.priority-low {
+  border-left: 4px solid #4caf50;
+}
+
+/* Selection Styles */
+.task-item.selected {
+  background: linear-gradient(135deg, #e3f2fd 0%, #f8f9fa 100%);
+  border-color: #2196f3;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+}
+
+.task-selection-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-right: 12px;
+  cursor: pointer;
+  accent-color: #007bff;
+}
+
+.task-selection-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .task-item {
+    padding: 10px 12px;
+  }
+  
+  .task-content {
+    gap: 8px;
+  }
+  
+  .task-description {
+    font-size: 14px;
+  }
+  
+  .task-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .task-actions {
+    opacity: 1; /* Always show on mobile */
+  }
+  
+  .action-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+}

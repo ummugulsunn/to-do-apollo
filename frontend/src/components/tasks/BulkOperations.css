@@ -1,0 +1,234 @@
+.bulk-operations {
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.bulk-operations-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.bulk-operations-header h4 {
+  margin: 0;
+  color: #495057;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.selection-info {
+  font-size: 14px;
+}
+
+.selected-count {
+  color: #007bff;
+  font-weight: 600;
+}
+
+.no-selection {
+  color: #6c757d;
+}
+
+.selection-controls {
+  margin-bottom: 20px;
+}
+
+.selection-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.selection-btn {
+  padding: 6px 12px;
+  border: 2px solid #dee2e6;
+  background: white;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #495057;
+}
+
+.selection-btn:hover:not(:disabled) {
+  border-color: #007bff;
+  color: #007bff;
+  transform: translateY(-1px);
+}
+
+.selection-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bulk-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.action-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #495057;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 8px 12px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Status Action Buttons */
+.complete-btn {
+  background: #d4edda;
+  color: #155724;
+  border-color: #c3e6cb;
+}
+
+.complete-btn:hover:not(:disabled) {
+  background: #c3e6cb;
+  border-color: #b8dacc;
+  transform: translateY(-1px);
+}
+
+.pending-btn {
+  background: #fff3cd;
+  color: #856404;
+  border-color: #ffeaa7;
+}
+
+.pending-btn:hover:not(:disabled) {
+  background: #ffeaa7;
+  border-color: #ffe066;
+  transform: translateY(-1px);
+}
+
+/* Priority Action Buttons */
+.priority-high {
+  background: #f8d7da;
+  color: #721c24;
+  border-color: #f5c6cb;
+}
+
+.priority-high:hover:not(:disabled) {
+  background: #f5c6cb;
+  border-color: #f1b0b7;
+  transform: translateY(-1px);
+}
+
+.priority-medium {
+  background: #fff3cd;
+  color: #856404;
+  border-color: #ffeaa7;
+}
+
+.priority-medium:hover:not(:disabled) {
+  background: #ffeaa7;
+  border-color: #ffe066;
+  transform: translateY(-1px);
+}
+
+.priority-low {
+  background: #d4edda;
+  color: #155724;
+  border-color: #c3e6cb;
+}
+
+.priority-low:hover:not(:disabled) {
+  background: #c3e6cb;
+  border-color: #b8dacc;
+  transform: translateY(-1px);
+}
+
+/* Delete Button */
+.delete-btn {
+  background: #f8d7da;
+  color: #721c24;
+  border-color: #f5c6cb;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: #f5c6cb;
+  border-color: #f1b0b7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .bulk-operations {
+    padding: 16px;
+  }
+
+  .bulk-operations-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .action-group {
+    gap: 6px;
+  }
+
+  .action-buttons,
+  .selection-buttons {
+    justify-content: center;
+  }
+
+  .action-btn,
+  .selection-btn {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .bulk-operations {
+    padding: 12px;
+  }
+
+  .action-buttons,
+  .selection-buttons {
+    flex-direction: column;
+  }
+
+  .action-btn,
+  .selection-btn {
+    width: 100%;
+  }
+}
