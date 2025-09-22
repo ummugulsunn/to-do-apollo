@@ -1,7 +1,7 @@
 # 🚀 Advanced Todo & Project Management System
 
 > **Enterprise-Grade Full-Stack Application**  
-> Developed by **Ümmu Gülsün** for Apollo Green Solutions
+> Developed by **Ümmugülsün** for Apollo Green Solutions
 
 [![React](https://img.shields.io/badge/React-19.1.1-61DAFB?style=flat&logo=react)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-4.9.5-3178C6?style=flat&logo=typescript)](https://www.typescriptlang.org/)
