@@ -194,20 +194,23 @@ graph TB
 
 ### **Development Workflow**
 ```mermaid
-gitgraph
-    commit id: "Initial Setup"
-    branch feature
-    checkout feature
-    commit id: "Backend API"
-    commit id: "Frontend Components"
-    commit id: "Authentication"
-    checkout main
-    merge feature
-    commit id: "Testing Suite"
-    branch production
-    checkout production
-    commit id: "Production Build"
-    commit id: "Deployment"
+graph TD
+    A[Initial Setup] --> B[Feature Branch]
+    B --> C[Backend API Development]
+    C --> D[Frontend Components]
+    D --> E[Authentication System]
+    E --> F[Merge to Main]
+    F --> G[Testing Suite]
+    G --> H[Code Review]
+    H --> I[Production Branch]
+    I --> J[Production Build]
+    J --> K[Deployment]
+    K --> L[Monitoring & Maintenance]
+    
+    style A fill:#e1f5fe
+    style F fill:#c8e6c9
+    style I fill:#fff3e0
+    style K fill:#ffebee
 ```
 
 ---
