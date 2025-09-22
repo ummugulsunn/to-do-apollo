@@ -39,32 +39,7 @@ const Analytics: React.FC<AnalyticsProps> = ({ onClose }) => {
   const [error, setError] = useState('');
   const [timeRange, setTimeRange] = useState<'week' | 'month' | 'year'>('month');
 
-  useEffect(() => {
-    loadAnalytics();
-  }, [timeRange, loadAnalytics]);
-
-  const loadAnalytics = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError('');
-      
-      const projectsResponse = await projectApi.getProjects();
-      if (projectsResponse.error || !projectsResponse.data) {
-        throw new Error('Failed to load projects');
-      }
-
-      const projects = projectsResponse.data.projects;
-      const analyticsData = calculateAnalytics(projects);
-      setAnalytics(analyticsData);
-    } catch (err: any) {
-      console.error('Error loading analytics:', err);
-      setError('Failed to load analytics data');
-    } finally {
-      setLoading(false);
-    }
-  }, [timeRange]);
-
-  const calculateAnalytics = (projects: Project[]): AnalyticsData => {
+  const calculateAnalytics = useCallback((projects: Project[]): AnalyticsData => {
     const now = new Date();
     
     let totalTasks = 0;
@@ -85,9 +60,6 @@ const Analytics: React.FC<AnalyticsProps> = ({ onClose }) => {
       
       totalTasks += projectTotalTasks;
       completedTasks += projectCompletedTasks;
-      
-      // Note: We don't have access to individual tasks here, so we'll simulate some data
-      // In a real app, you'd fetch tasks for each project or have a dedicated analytics endpoint
       
       return {
         id: project.id,
@@ -157,7 +129,32 @@ const Analytics: React.FC<AnalyticsProps> = ({ onClose }) => {
       },
       projectStats
     };
-  };
+  }, [timeRange]);
+
+  const loadAnalytics = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError('');
+      
+      const projectsResponse = await projectApi.getProjects();
+      if (projectsResponse.error || !projectsResponse.data) {
+        throw new Error('Failed to load projects');
+      }
+
+      const projects = projectsResponse.data.projects;
+      const analyticsData = calculateAnalytics(projects);
+      setAnalytics(analyticsData);
+    } catch (err: any) {
+      console.error('Error loading analytics:', err);
+      setError('Failed to load analytics data');
+    } finally {
+      setLoading(false);
+    }
+  }, [calculateAnalytics]);
+
+  useEffect(() => {
+    loadAnalytics();
+  }, [loadAnalytics]);
 
   const formatNumber = (num: number) => {
     return num.toLocaleString();

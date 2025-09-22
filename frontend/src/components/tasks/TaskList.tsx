@@ -30,6 +30,7 @@ const TaskList: React.FC<TaskListProps> = ({
   // Load tasks when component mounts or projectId changes
   useEffect(() => {
     loadTasks();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projectId]);
 
   // Update parent component when task counts change
