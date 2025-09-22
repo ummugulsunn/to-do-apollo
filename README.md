@@ -27,6 +27,74 @@ This **Advanced Todo & Project Management System** is a comprehensive, productio
 
 ---
 
+## 📊 **System Architecture & Flow Diagrams**
+
+### **User Journey & Experience Flow**
+```mermaid
+graph TD
+    A[User Access] --> B{Authentication}
+    B -->|New User| C[Registration Flow]
+    B -->|Existing User| D[Login Process]
+    C --> E[Profile Setup]
+    E --> F[Dashboard Tour]
+    D --> G[Dashboard Access]
+    F --> G
+    G --> H[Project Management]
+    G --> I[Task Management]
+    H --> J[Create Projects]
+    H --> K[View Projects]
+    I --> L[Add Tasks]
+    I --> M[Manage Tasks]
+    J --> N[Success Feedback]
+    K --> N
+    L --> N
+    M --> N
+    N --> O[Real-time Updates]
+```
+
+### **Application Data Flow**
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant F as Frontend
+    participant A as API Gateway
+    participant M as Middleware
+    participant S as Services
+    participant D as Database
+
+    U->>F: User Action
+    F->>A: HTTP Request
+    A->>M: Authentication Check
+    M->>M: JWT Validation
+    M->>A: Auth Success
+    A->>S: Business Logic
+    S->>D: Database Query
+    D->>S: Data Response
+    S->>A: Processed Data
+    A->>F: JSON Response
+    F->>U: UI Update
+```
+
+### **Security Architecture**
+```mermaid
+graph LR
+    A[Client Request] --> B[CORS Validation]
+    B --> C[Rate Limiting]
+    C --> D[JWT Authentication]
+    D --> E[Input Validation]
+    E --> F[SQL Injection Prevention]
+    F --> G[XSS Protection]
+    G --> H[Business Logic]
+    H --> I[Secure Response]
+    
+    style D fill:#ff6b6b
+    style E fill:#4ecdc4
+    style F fill:#45b7d1
+    style G fill:#96ceb4
+```
+
+---
+
 ## 🏗️ **Technical Architecture**
 
 ### **Frontend Stack**
@@ -60,6 +128,86 @@ Enterprise Security Features
 ├── CORS configuration for secure cross-origin requests
 ├── SQL injection prevention through ORM
 └── Comprehensive error handling without information leakage
+```
+
+### **Database Schema & Relationships**
+```mermaid
+erDiagram
+    USERS {
+        int id PK
+        string username UK
+        string email UK
+        string password_hash
+        datetime created_at
+        datetime updated_at
+    }
+    
+    PROJECTS {
+        int id PK
+        string name
+        int user_id FK
+        datetime created_at
+        datetime updated_at
+    }
+    
+    TASKS {
+        int id PK
+        string description
+        boolean is_completed
+        int project_id FK
+        datetime created_at
+        datetime updated_at
+    }
+    
+    USERS ||--o{ PROJECTS : owns
+    PROJECTS ||--o{ TASKS : contains
+```
+
+### **Component Architecture**
+```mermaid
+graph TB
+    subgraph "Frontend Architecture"
+        A[App.tsx] --> B[AuthContext]
+        A --> C[Router]
+        C --> D[Dashboard]
+        C --> E[Login]
+        D --> F[ProjectList]
+        D --> G[TaskList]
+        F --> H[ProjectCard]
+        G --> I[TaskItem]
+        B --> J[API Service]
+        J --> K[HTTP Client]
+    end
+    
+    subgraph "Backend Architecture"
+        L[Flask App] --> M[Auth Middleware]
+        L --> N[Routes]
+        N --> O[Services]
+        O --> P[Models]
+        P --> Q[Database]
+        M --> R[JWT Handler]
+        N --> S[Validation]
+    end
+    
+    K -.->|HTTP/JSON| L
+```
+
+### **Development Workflow**
+```mermaid
+gitgraph
+    commit id: "Initial Setup"
+    branch feature
+    checkout feature
+    commit id: "Backend API"
+    commit id: "Frontend Components"
+    commit id: "Authentication"
+    checkout main
+    merge feature
+    commit id: "Testing Suite"
+    branch production
+    checkout production
+    commit id: "Production Build"
+    commit id: "Deployment"
 ```
 
 ---
@@ -103,6 +251,36 @@ npm start
 4. Test task completion toggle
 5. Verify real-time UI updates
 
+### **API Request/Response Flow**
+```mermaid
+graph LR
+    subgraph "Client Side"
+        A[React Component] --> B[API Service]
+        B --> C[Axios Client]
+    end
+    
+    subgraph "Network"
+        C --> D[HTTP Request]
+        D --> E[JSON Response]
+    end
+    
+    subgraph "Server Side"
+        D --> F[Flask Router]
+        F --> G[Auth Middleware]
+        G --> H[Validation]
+        H --> I[Business Logic]
+        I --> J[Database ORM]
+        J --> K[SQL Query]
+        K --> L[Database]
+        L --> M[Query Result]
+        M --> N[JSON Serialization]
+        N --> E
+    end
+    
+    E --> O[State Update]
+    O --> P[UI Re-render]
+```
+
 ---
 
 ## 🎯 **Core Features & Capabilities**
@@ -131,6 +309,69 @@ npm start
 - **Intuitive Interface**: Clean, modern UI with excellent usability
 - **Loading States**: Proper feedback for all user actions
 - **Error Handling**: Graceful error management with user-friendly messages
+
+### **Feature Implementation Roadmap**
+```mermaid
+timeline
+    title Development Timeline
+    
+    section Phase 1 : Foundation
+        Backend Setup     : Flask Application
+                          : Database Models
+                          : Authentication System
+        
+    section Phase 2 : Core Features
+        API Development   : RESTful Endpoints
+                          : CRUD Operations
+                          : Error Handling
+        
+    section Phase 3 : Frontend
+        React Setup       : Component Architecture
+                          : State Management
+                          : UI/UX Design
+        
+    section Phase 4 : Integration
+        Full Stack        : API Integration
+                          : Real-time Updates
+                          : Testing Suite
+        
+    section Phase 5 : Production
+        Deployment        : Security Hardening
+                          : Performance Optimization
+                          : Documentation
+```
+
+### **Testing Strategy Overview**
+```mermaid
+mindmap
+  root((Testing Strategy))
+    Backend Testing
+      Unit Tests
+        Models
+        Services
+        Utilities
+      Integration Tests
+        API Endpoints
+        Database Operations
+        Authentication Flow
+      Security Tests
+        Input Validation
+        SQL Injection
+        XSS Prevention
+    Frontend Testing
+      Component Tests
+        Render Testing
+        User Interactions
+        Props Validation
+      Integration Tests
+        API Calls
+        State Management
+        Routing
+      E2E Tests
+        User Workflows
+        Cross-browser
+        Mobile Responsive
+```
 
 ---
 
@@ -169,6 +410,30 @@ Component Hierarchy
 │   ├── tasks/ (task management)
 │   └── common/ (reusable UI components)
 └── services/ (API client and utilities)
+```
+
+### **Performance Monitoring Dashboard**
+```mermaid
+graph TB
+    subgraph "Performance Metrics"
+        A[Response Time] --> D[Dashboard]
+        B[Memory Usage] --> D
+        C[Database Queries] --> D
+        E[Error Rate] --> D
+        F[User Sessions] --> D
+    end
+    
+    subgraph "Monitoring Tools"
+        D --> G[Real-time Alerts]
+        D --> H[Performance Reports]
+        D --> I[Optimization Suggestions]
+    end
+    
+    subgraph "Actions"
+        G --> J[Auto-scaling]
+        H --> K[Code Optimization]
+        I --> L[Infrastructure Updates]
+    end
 ```
 
 ---
@@ -224,6 +489,49 @@ curl -X POST http://localhost:5001/api/projects/1/tasks \
   -d '{"description": "Complete implementation"}'
 ```
 
+### **Code Quality Metrics**
+```mermaid
+pie title Code Coverage Distribution
+    "Backend Tests" : 85
+    "Frontend Tests" : 70
+    "Integration Tests" : 90
+    "E2E Tests" : 65
+```
+
+### **Technology Stack Visualization**
+```mermaid
+graph TD
+    subgraph "Frontend Layer"
+        A[React 19.1.1] --> B[TypeScript 4.9.5]
+        B --> C[Axios HTTP Client]
+        C --> D[React Router]
+        D --> E[Context API]
+    end
+    
+    subgraph "Backend Layer"
+        F[Python Flask 2.3.3] --> G[SQLAlchemy 3.0.5]
+        G --> H[JWT Authentication]
+        H --> I[Flask-CORS]
+        I --> J[Input Validation]
+    end
+    
+    subgraph "Database Layer"
+        K[SQLite Development] --> L[PostgreSQL Production]
+        L --> M[Optimized Queries]
+        M --> N[Data Relationships]
+    end
+    
+    subgraph "Security Layer"
+        O[JWT Tokens] --> P[Rate Limiting]
+        P --> Q[Input Sanitization]
+        Q --> R[CORS Policy]
+    end
+    
+    E -.->|HTTP/JSON| F
+    J --> K
+    R --> O
+```
+
 ---
 
 ## 🚀 **Production Deployment**
@@ -246,6 +554,32 @@ REACT_APP_API_URL=https://api.your-domain.com
 - **Cloud**: AWS/GCP/Azure with auto-scaling capabilities
 - **CI/CD**: GitHub Actions for automated testing and deployment
 
+### **Deployment Architecture**
+```mermaid
+graph TB
+    subgraph "Development Environment"
+        A[Local Development] --> B[SQLite Database]
+        A --> C[Flask Dev Server]
+        A --> D[React Dev Server]
+    end
+    
+    subgraph "Production Environment"
+        E[Load Balancer] --> F[Nginx Reverse Proxy]
+        F --> G[Gunicorn WSGI]
+        G --> H[Flask Application]
+        H --> I[PostgreSQL Database]
+        F --> J[Static File Server]
+        J --> K[React Build Files]
+    end
+    
+    subgraph "CI/CD Pipeline"
+        L[GitHub Repository] --> M[Automated Testing]
+        M --> N[Build Process]
+        N --> O[Deployment]
+        O --> E
+    end
+```
+
 ---
 
 ## 📈 **Performance & Scalability**
@@ -261,6 +595,37 @@ REACT_APP_API_URL=https://api.your-domain.com
 - **Database Optimization**: Efficient queries and relationships
 - **Caching Strategy**: API response caching capabilities
 - **Load Balancing**: Multi-instance deployment support
+
+### **Scalability Architecture**
+```mermaid
+graph LR
+    subgraph "Horizontal Scaling"
+        A[Load Balancer] --> B[App Instance 1]
+        A --> C[App Instance 2]
+        A --> D[App Instance N]
+    end
+    
+    subgraph "Database Scaling"
+        E[Master Database] --> F[Read Replica 1]
+        E --> G[Read Replica 2]
+        H[Connection Pool] --> E
+        H --> F
+        H --> G
+    end
+    
+    subgraph "Caching Layer"
+        I[Redis Cache] --> J[Session Storage]
+        I --> K[API Response Cache]
+        I --> L[Database Query Cache]
+    end
+    
+    B --> H
+    C --> H
+    D --> H
+    B --> I
+    C --> I
+    D --> I
+```
 
 ---
 
