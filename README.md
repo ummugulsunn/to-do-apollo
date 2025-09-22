@@ -689,10 +689,10 @@ graph LR
 
 ## 📞 **Contact & Support**
 
-**Developer**: Ümmu Gülsün  
-**Email**: [Your Email]  
-**LinkedIn**: [Your LinkedIn Profile]  
-**Portfolio**: [Your Portfolio Website]
+**Developer**: Ümmügülsün Türkmen
+**Email**: [ummugulsunturkmen@gmail.com]  
+**LinkedIn**: [https://www.linkedin.com/in/ummugulsunturkmen/]  
+**Portfolio**: [https://ummugulsun.me/]
 
 ### **Project Resources**
 - **Live Demo**: [Demo URL if available]
