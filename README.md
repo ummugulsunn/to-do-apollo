@@ -315,33 +315,48 @@ graph LR
 
 ### **Feature Implementation Roadmap**
 ```mermaid
-timeline
-    title Development Timeline
+graph TD
+    A[Phase 1: Foundation] --> A1[Flask Application Setup]
+    A --> A2[Database Models Design]
+    A --> A3[Authentication System]
     
-    section Phase 1 : Foundation
-        Backend Setup     : Flask Application
-                          : Database Models
-                          : Authentication System
-        
-    section Phase 2 : Core Features
-        API Development   : RESTful Endpoints
-                          : CRUD Operations
-                          : Error Handling
-        
-    section Phase 3 : Frontend
-        React Setup       : Component Architecture
-                          : State Management
-                          : UI/UX Design
-        
-    section Phase 4 : Integration
-        Full Stack        : API Integration
-                          : Real-time Updates
-                          : Testing Suite
-        
-    section Phase 5 : Production
-        Deployment        : Security Hardening
-                          : Performance Optimization
-                          : Documentation
+    A1 --> B[Phase 2: Core Features]
+    A2 --> B
+    A3 --> B
+    
+    B --> B1[RESTful API Endpoints]
+    B --> B2[CRUD Operations]
+    B --> B3[Error Handling]
+    
+    B1 --> C[Phase 3: Frontend]
+    B2 --> C
+    B3 --> C
+    
+    C --> C1[React Component Architecture]
+    C --> C2[State Management]
+    C --> C3[UI/UX Design]
+    
+    C1 --> D[Phase 4: Integration]
+    C2 --> D
+    C3 --> D
+    
+    D --> D1[API Integration]
+    D --> D2[Real-time Updates]
+    D --> D3[Testing Suite]
+    
+    D1 --> E[Phase 5: Production]
+    D2 --> E
+    D3 --> E
+    
+    E --> E1[Security Hardening]
+    E --> E2[Performance Optimization]
+    E --> E3[Documentation]
+    
+    style A fill:#e3f2fd
+    style B fill:#f3e5f5
+    style C fill:#e8f5e8
+    style D fill:#fff3e0
+    style E fill:#ffebee
 ```
 
 ### **Testing Strategy Overview**
