@@ -695,7 +695,6 @@ graph LR
 **Portfolio**: [https://ummugulsun.me/]
 
 ### **Project Resources**
-- **Live Demo**: [Demo URL if available]
 - **API Documentation**: [API_DOCUMENTATION.md](API_DOCUMENTATION.md)
 - **Setup Guide**: [SETUP_GUIDE.md](SETUP_GUIDE.md)
 - **Technical Summary**: [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)
@@ -707,7 +706,6 @@ graph LR
 This project is developed as a technical demonstration for Apollo Green Solutions. It showcases modern full-stack development capabilities and enterprise-level software engineering practices.
 
 **Technologies Used**: React, TypeScript, Python, Flask, SQLAlchemy, JWT, Jest, Pytest  
-**Development Time**: [Your Development Timeline]  
 **Code Quality**: Production-ready with comprehensive testing  
 **Documentation**: Complete technical documentation included  
 
